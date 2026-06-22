@@ -2,29 +2,29 @@ const steps = ["intro", "predict", "simulator", "quiz"];
 
 const predictionItems = [
   {
-    id: "compiler",
-    title: "実行する前に翻訳する",
-    description: "ソースコードを別の形に変えてから、まとまって実行します。",
+    id: "compiler-translation",
+    title: "実行する前にまとめて翻訳するのはどちら？",
+    description: "ソースコードを先に別の形へ変換し、そのあと実行します。",
     answer: "コンパイラ",
-    explanation: "先に翻訳してから実行するので、実行前に見つかるエラーがあります。",
+    explanation: "コンパイラは、実行前にソースコードをまとめて翻訳します。",
   },
   {
-    id: "interpreter",
-    title: "読みながら実行する",
-    description: "上から順に読み、処理できるところから結果が出ます。",
+    id: "interpreter-line",
+    title: "コードを読みながら、その場で実行するのはどちら？",
+    description: "上から順に読み、到達した行から処理していきます。",
     answer: "インタプリタ",
-    explanation: "1行ずつ解釈するので、途中まで動いてから止まることがあります。",
+    explanation: "インタプリタは、コードを読みながら実行していきます。",
   },
   {
-    id: "scripting",
-    title: "作業をまとめて自動化する",
-    description: "毎回同じ手順を、短い命令のまとまりとして動かします。",
-    answer: "スクリプティング",
-    explanation: "言語の種類というより、作業を手軽に自動化する使い方です。",
+    id: "interpreter-error",
+    title: "途中まで出力してからエラーで止まることがあるのはどちら？",
+    description: "エラー行の前までは処理が進み、到達したところで止まることがあります。",
+    answer: "インタプリタ",
+    explanation: "インタプリタでは、その行に到達した時点でエラーが見つかることがあります。",
   },
 ];
 
-const predictionChoices = ["コンパイラ", "インタプリタ", "スクリプティング"];
+const predictionChoices = ["コンパイラ", "インタプリタ"];
 
 const simulatorData = {
   compiler: {
@@ -227,98 +227,6 @@ const simulatorData = {
       ],
     },
   },
-  scripting: {
-    title: "スクリプティング",
-    panel: "tab-scripting",
-    normal: {
-      code: [
-        "const files = [\"memo1.txt\", \"memo2.txt\", \"memo3.txt\"];",
-        "",
-        "for (const file of files) {",
-        "  const newName = \"2026_\" + file;",
-        "  rename(file, newName);",
-        "}",
-        "",
-        "console.log(\"まとめて名前を変更しました\");",
-      ],
-      steps: [
-        {
-          title: "くり返す作業を集める",
-          body: "何度も行うファイル名変更を、手順として書きます。",
-          line: 0,
-          output: "",
-          note: "スクリプティングは、手軽な自動化によく使われます。",
-        },
-        {
-          title: "対象を順番に処理する",
-          body: "ファイルを1つずつ取り出します。",
-          line: 2,
-          output: "memo1.txt を確認",
-          note: "同じ作業を人の代わりにくり返します。",
-        },
-        {
-          title: "名前を変更する",
-          body: "先頭に 2026_ を付けます。",
-          line: 4,
-          output: "memo1.txt -> 2026_memo1.txt\nmemo2.txt -> 2026_memo2.txt",
-          note: "作業のルールを変えるだけで、たくさんの対象に対応できます。",
-        },
-        {
-          title: "完了を知らせる",
-          body: "処理が終わったことを表示します。",
-          line: 7,
-          output: "memo1.txt -> 2026_memo1.txt\nmemo2.txt -> 2026_memo2.txt\nmemo3.txt -> 2026_memo3.txt\nまとめて名前を変更しました",
-          note: "短い手順で、面倒な作業を自動化できました。",
-        },
-      ],
-      concepts: [
-        ["向いている場面", "ファイル整理、集計、定期作業、Web操作の補助。"],
-        ["メリット", "手作業のミスと時間を減らしやすい。"],
-        ["注意点", "便利な反面、間違ったルールで大量に実行しないよう確認が必要です。"],
-      ],
-    },
-    error: {
-      code: [
-        "const files = [\"memo1.txt\", \"memo2.txt\", \"memo3.txt\"];",
-        "",
-        "for (const file of files) {",
-        "  const newName = \"2026_\" + file;",
-        "  rename(file, newName);",
-        "}",
-        "",
-        "console.log(\"まとめて名前を変更しました\");",
-      ],
-      steps: [
-        {
-          title: "くり返す作業を集める",
-          body: "ファイル名変更の手順を準備します。",
-          line: 0,
-          output: "",
-          note: "実行する前に、対象を確認することが大切です。",
-        },
-        {
-          title: "1つ目は成功する",
-          body: "memo1.txt の名前を変更します。",
-          line: 4,
-          output: "memo1.txt -> 2026_memo1.txt",
-          note: "ここまでは問題なく進みます。",
-        },
-        {
-          title: "2つ目で止まる",
-          body: "同じ名前のファイルがすでにあり、変更できません。",
-          line: 4,
-          output: "memo1.txt -> 2026_memo1.txt\nFileExistsError: 2026_memo2.txt already exists",
-          note: "スクリプトは便利ですが、まとめて動くため事前確認が大切です。",
-          error: true,
-        },
-      ],
-      concepts: [
-        ["向いている場面", "同じ操作を何度も行う作業。"],
-        ["メリット", "小さな命令で、多くの作業をまとめて進められます。"],
-        ["注意点", "大量の変更をする前に、テスト用の少数データで確認します。"],
-      ],
-    },
-  },
 };
 
 const quizItems = [
@@ -328,7 +236,7 @@ const quizItems = [
     choices: [
       "実行する前に、コードを別の形へ翻訳する",
       "コードを必ず1行ずつ手で入力する",
-      "Webページの見た目だけを整える",
+      "実行中にだけ文法を確認する",
     ],
     answer: 0,
     explanation: "コンパイラは、実行前にまとめて翻訳する方式として考えると理解しやすいです。",
@@ -346,14 +254,14 @@ const quizItems = [
   },
   {
     type: "choice",
-    question: "スクリプティングの説明として適切なものはどれですか？",
+    question: "インタプリタの動きとして正しいものはどれですか？",
     choices: [
-      "小さな作業やくり返し作業を自動化する使い方",
-      "必ずC言語だけで書くこと",
-      "コンピュータを使わずに手順を書くこと",
+      "コードを読みながら、到達した行から実行する",
+      "必ず実行ファイルを作ってから動かす",
+      "ソースコードを読まずに結果だけ表示する",
     ],
     answer: 0,
-    explanation: "スクリプティングは、言語分類よりも作業自動化の使い方として理解します。",
+    explanation: "インタプリタは、コードを読みながら実行していく方式として考えると理解しやすいです。",
   },
   {
     type: "order",
@@ -364,14 +272,14 @@ const quizItems = [
   },
   {
     type: "choice",
-    question: "入門としての注意点として、正しいものはどれですか？",
+    question: "実行する前に文法ミスを見つけ、配布前に確認したい場面で向いている考え方はどれですか？",
     choices: [
-      "実際の処理系では、コンパイルと解釈が組み合わさる場合もある",
-      "すべての言語は完全に1種類だけに分けられる",
-      "JavaScriptはファイル操作の自動化には絶対に使えない",
+      "コンパイルしてから実行する",
+      "エラーがあっても確認せずに配布する",
+      "最後の行だけを読みながら実行する",
     ],
     answer: 0,
-    explanation: "現実にはバイトコードやJITなど、方式が組み合わさることもあります。",
+    explanation: "コンパイラは実行前に翻訳・確認するため、文法ミスを先に見つけやすいです。",
   },
 ];
 
@@ -393,6 +301,7 @@ const stepButtons = document.querySelectorAll("[data-step-target]");
 const screens = document.querySelectorAll(".screen");
 const predictionGrid = document.querySelector("#predictionGrid");
 const predictionSummary = document.querySelector("#predictionSummary");
+const predictionComparison = document.querySelector("#predictionComparison");
 const predictionNextButton = document.querySelector('[data-next="simulator"]');
 const codeBlock = document.querySelector("#codeBlock");
 const processTrack = document.querySelector("#processTrack");
@@ -455,12 +364,13 @@ function renderPredictions() {
     .join("");
 
   const completed = Object.keys(state.predictions).length;
-  predictionSummary.textContent =
-    completed === predictionItems.length
-      ? "準備完了です。次は、実際に処理の流れを見比べます。"
-      : `${predictionItems.length}問中 ${completed}問を選択しました。`;
-  predictionSummary.classList.toggle("is-complete", completed === predictionItems.length);
-  predictionNextButton.disabled = completed !== predictionItems.length;
+  const isComplete = completed === predictionItems.length;
+  predictionSummary.textContent = isComplete
+    ? "3問の予想が終わりました。下の比較表で違いを整理してから体験へ進みます。"
+    : `${predictionItems.length}問中 ${completed}問を選択しました。`;
+  predictionSummary.classList.toggle("is-complete", isComplete);
+  predictionComparison.hidden = !isComplete;
+  predictionNextButton.disabled = !isComplete;
 }
 
 function getCurrentScenario() {
@@ -570,6 +480,9 @@ function playSimulator() {
 }
 
 function setMode(mode) {
+  if (!simulatorData[mode]) {
+    return;
+  }
   state.mode = mode;
   resetSimulator();
   document.querySelectorAll("[data-mode]").forEach((button) => {
@@ -723,13 +636,13 @@ function nextQuiz() {
 function showResult() {
   quizCard.innerHTML = `
     <h3>クイズ完了</h3>
-    <p>下の結果で、3つの違いをもう一度整理しましょう。</p>
+    <p>下の結果で、2つの違いをもう一度整理しましょう。</p>
   `;
   quizCounter.textContent = `${quizItems.length} / ${quizItems.length}`;
   quizScore.textContent = `正解 ${state.quizScore}`;
   resultText.textContent = `5問中 ${state.quizScore}問正解です。${
     state.quizScore >= 4
-      ? "実行方式の違いをかなりつかめています。"
+      ? "コンパイラとインタプリタの違いをかなりつかめています。"
       : "もう一度シミュレータを見て、止まるタイミングを確認しましょう。"
   }`;
   resultPanel.hidden = false;

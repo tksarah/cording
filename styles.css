@@ -452,6 +452,51 @@ h3 {
   font-weight: 700;
 }
 
+.comparison-table {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 6px 18px rgba(60, 64, 67, 0.08);
+}
+
+.comparison-table[hidden] {
+  display: none;
+}
+
+.comparison-head {
+  color: var(--blue-ink);
+  font-weight: 700;
+}
+
+.comparison-row {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.75fr) minmax(120px, 0.55fr) minmax(220px, 1.7fr);
+  gap: 10px;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fbfcff;
+}
+
+.comparison-row span {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.comparison-row strong {
+  color: var(--blue-ink);
+}
+
+.comparison-row p {
+  margin-bottom: 0;
+  color: var(--muted);
+}
+
 .tab-list {
   display: flex;
   flex-wrap: wrap;
@@ -822,6 +867,10 @@ h3 {
   margin: 16px 0;
 }
 
+.result-grid-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .result-grid div {
   padding: 14px;
   border: 1px solid var(--line);
@@ -852,7 +901,8 @@ h3 {
   .sim-stage,
   .prediction-grid,
   .concept-cards,
-  .result-grid {
+  .result-grid,
+  .comparison-row {
     grid-template-columns: 1fr;
   }
 

@@ -6,7 +6,7 @@
     <title>実行方式ラボ</title>
     <meta
       name="description"
-      content="コンパイラ、インタプリタ、スクリプティングの違いを体験しながら学ぶ静的Web教材。"
+      content="コンパイラとインタプリタの違いを体験しながら学ぶ静的Web教材。"
     >
     <link rel="stylesheet" href="styles.css">
   </head>
@@ -54,14 +54,13 @@
             <h2 id="introTitle">プログラムが動くまでの道すじを見る</h2>
             <p>
               同じような処理でも、実行されるまでの流れは一つではありません。
-              この教材では、コンパイラ、インタプリタ、スクリプティングを
-              操作しながら比べます。
+              この教材では、コンパイラとインタプリタを操作しながら比べます。
             </p>
             <div class="goal-panel" aria-label="今日のゴール">
               <h3>今日のゴール</h3>
               <p>
-                「翻訳してから実行」「読みながら実行」「作業を自動化する使い方」
-                の違いを、自分の言葉で説明できるようになる。
+                「翻訳してから実行」と「読みながら実行」の違いを、
+                自分の言葉で説明できるようになる。
               </p>
             </div>
           </div>
@@ -97,13 +96,34 @@
         <div class="section-heading">
           <p class="section-kicker">Step 2</p>
           <h2 id="predictTitle">まずは予想してみよう</h2>
-          <p>説明を読む前に、特徴に合う言葉を選びます。間違えても大丈夫です。</p>
+          <p>
+            それぞれの質問に対して、コンパイラとインタプリタのどちらに近いかを選びます。
+          </p>
         </div>
 
         <div class="prediction-grid" id="predictionGrid" aria-live="polite"></div>
 
         <div class="summary-strip" id="predictionSummary">
-          3つ選ぶと、次の体験に進めます。
+          3問に答えると、比較表を見てから次の体験に進めます。
+        </div>
+
+        <div class="comparison-table" id="predictionComparison" hidden>
+          <div class="comparison-head">予想の整理</div>
+          <div class="comparison-row">
+            <span>実行前に翻訳</span>
+            <strong>コンパイラ</strong>
+            <p>ソースコードを先にまとめて別の形へ変換します。</p>
+          </div>
+          <div class="comparison-row">
+            <span>読みながら実行</span>
+            <strong>インタプリタ</strong>
+            <p>上から順に読み、到達した行から処理します。</p>
+          </div>
+          <div class="comparison-row">
+            <span>エラーが見つかるタイミング</span>
+            <strong>見つかり方が違う</strong>
+            <p>コンパイラは実行前、インタプリタはその行に到達した時点で止まることがあります。</p>
+          </div>
         </div>
 
         <div class="action-row">
@@ -127,9 +147,6 @@
           </button>
           <button class="tab-button" id="tab-interpreter" type="button" role="tab" aria-selected="false" aria-controls="simPanel" data-mode="interpreter">
             インタプリタ
-          </button>
-          <button class="tab-button" id="tab-scripting" type="button" role="tab" aria-selected="false" aria-controls="simPanel" data-mode="scripting">
-            スクリプティング
           </button>
         </div>
 
@@ -193,7 +210,7 @@
         <div class="result-panel" id="resultPanel" hidden>
           <h3>結果</h3>
           <p id="resultText"></p>
-          <div class="result-grid">
+          <div class="result-grid result-grid-two">
             <div>
               <strong>コンパイラ</strong>
               <span>実行前に翻訳し、エラーも先に見つけやすい。</span>
@@ -201,10 +218,6 @@
             <div>
               <strong>インタプリタ</strong>
               <span>読みながら実行し、到達した行から結果が出る。</span>
-            </div>
-            <div>
-              <strong>スクリプティング</strong>
-              <span>小さな作業をまとめ、自動化に使いやすい。</span>
             </div>
           </div>
           <p class="small-note">
