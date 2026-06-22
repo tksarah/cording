@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>実行方式ラボ</title>
+    <meta
+      name="description"
+      content="コンパイラ、インタプリタ、スクリプティングの違いを体験しながら学ぶ静的Web教材。"
+    >
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand-mark" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div>
+        <p class="eyebrow">Programming Basics</p>
+        <h1>実行方式ラボ</h1>
+      </div>
+    </header>
+
+    <nav class="stepper" aria-label="学習ステップ">
+      <button class="step-button is-active" type="button" data-step-target="intro">
+        <span class="step-number">1</span>
+        <span>導入</span>
+      </button>
+      <button class="step-button" type="button" data-step-target="predict">
+        <span class="step-number">2</span>
+        <span>予想</span>
+      </button>
+      <button class="step-button" type="button" data-step-target="simulator">
+        <span class="step-number">3</span>
+        <span>体験</span>
+      </button>
+      <button class="step-button" type="button" data-step-target="quiz">
+        <span class="step-number">4</span>
+        <span>確認</span>
+      </button>
+    </nav>
+
+    <div class="progress-shell" aria-hidden="true">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <main class="app-main">
+      <section class="screen is-active" id="intro" aria-labelledby="introTitle">
+        <div class="intro-layout">
+          <div class="intro-copy">
+            <p class="section-kicker">10から15分で体験</p>
+            <h2 id="introTitle">プログラムが動くまでの道すじを見る</h2>
+            <p>
+              同じような処理でも、実行されるまでの流れは一つではありません。
+              この教材では、コンパイラ、インタプリタ、スクリプティングを
+              操作しながら比べます。
+            </p>
+            <div class="goal-panel" aria-label="今日のゴール">
+              <h3>今日のゴール</h3>
+              <p>
+                「翻訳してから実行」「読みながら実行」「作業を自動化する使い方」
+                の違いを、自分の言葉で説明できるようになる。
+              </p>
+            </div>
+          </div>
+
+          <div class="visual-board" aria-label="実行方式の全体図">
+            <div class="visual-row">
+              <div class="visual-chip chip-blue">ソース</div>
+              <div class="visual-line"></div>
+              <div class="visual-chip chip-red">翻訳</div>
+              <div class="visual-line"></div>
+              <div class="visual-chip chip-green">実行</div>
+            </div>
+            <div class="mini-terminal">
+              <div class="terminal-bar">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <pre><code>合計を計算する
+結果を表示する
+必要ならエラーで止まる</code></pre>
+            </div>
+            <p class="visual-note">このあと、止まるタイミングや出力の出方を見比べます。</p>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button class="primary-button" type="button" data-next="predict">はじめる</button>
+        </div>
+      </section>
+
+      <section class="screen" id="predict" aria-labelledby="predictTitle">
+        <div class="section-heading">
+          <p class="section-kicker">Step 2</p>
+          <h2 id="predictTitle">まずは予想してみよう</h2>
+          <p>説明を読む前に、特徴に合う言葉を選びます。間違えても大丈夫です。</p>
+        </div>
+
+        <div class="prediction-grid" id="predictionGrid" aria-live="polite"></div>
+
+        <div class="summary-strip" id="predictionSummary">
+          3つ選ぶと、次の体験に進めます。
+        </div>
+
+        <div class="action-row">
+          <button class="secondary-button" type="button" data-prev="intro">戻る</button>
+          <button class="primary-button" type="button" data-next="simulator">体験へ進む</button>
+        </div>
+      </section>
+
+      <section class="screen" id="simulator" aria-labelledby="simulatorTitle">
+        <div class="section-heading">
+          <p class="section-kicker">Step 3</p>
+          <h2 id="simulatorTitle">実行シミュレータ</h2>
+          <p>
+            タブを切り替えて、プログラムがどの段階で処理されるかを観察します。
+          </p>
+        </div>
+
+        <div class="tab-list" role="tablist" aria-label="体験する実行方式">
+          <button class="tab-button is-active" id="tab-compiler" type="button" role="tab" aria-selected="true" aria-controls="simPanel" data-mode="compiler">
+            コンパイラ
+          </button>
+          <button class="tab-button" id="tab-interpreter" type="button" role="tab" aria-selected="false" aria-controls="simPanel" data-mode="interpreter">
+            インタプリタ
+          </button>
+          <button class="tab-button" id="tab-scripting" type="button" role="tab" aria-selected="false" aria-controls="simPanel" data-mode="scripting">
+            スクリプティング
+          </button>
+        </div>
+
+        <div class="sim-controls">
+          <div class="segmented-control" aria-label="例の種類">
+            <button class="segment-button is-active" type="button" data-scenario="normal">通常例</button>
+            <button class="segment-button" type="button" data-scenario="error">エラー例</button>
+          </div>
+          <div class="control-buttons">
+            <button class="secondary-button icon-button" type="button" id="resetSim" aria-label="リセット" title="リセット">
+              <span aria-hidden="true">↺</span>
+            </button>
+            <button class="secondary-button" type="button" id="stepSim">1ステップ</button>
+            <button class="primary-button" type="button" id="playSim">再生</button>
+          </div>
+        </div>
+
+        <div class="sim-panel" id="simPanel" role="tabpanel" aria-labelledby="tab-compiler">
+          <div class="sim-stage">
+            <div class="code-panel">
+              <div class="panel-label">ソースコード</div>
+              <pre id="codeBlock"></pre>
+            </div>
+
+            <div class="process-panel">
+              <div class="panel-label">処理の流れ</div>
+              <div class="process-track" id="processTrack"></div>
+            </div>
+
+            <div class="output-panel">
+              <div class="panel-label">出力とメモ</div>
+              <div class="output-box" id="outputBox"></div>
+              <div class="note-box" id="noteBox"></div>
+            </div>
+          </div>
+
+          <div class="concept-cards" id="conceptCards"></div>
+        </div>
+
+        <div class="action-row">
+          <button class="secondary-button" type="button" data-prev="predict">戻る</button>
+          <button class="primary-button" type="button" data-next="quiz">確認クイズへ</button>
+        </div>
+      </section>
+
+      <section class="screen" id="quiz" aria-labelledby="quizTitle">
+        <div class="section-heading">
+          <p class="section-kicker">Step 4</p>
+          <h2 id="quizTitle">即時クイズ</h2>
+          <p>5問に答えて、違いを整理します。</p>
+        </div>
+
+        <div class="quiz-shell">
+          <div class="quiz-status">
+            <span id="quizCounter">1 / 5</span>
+            <span id="quizScore">正解 0</span>
+          </div>
+          <div class="quiz-card" id="quizCard"></div>
+        </div>
+
+        <div class="result-panel" id="resultPanel" hidden>
+          <h3>結果</h3>
+          <p id="resultText"></p>
+          <div class="result-grid">
+            <div>
+              <strong>コンパイラ</strong>
+              <span>実行前に翻訳し、エラーも先に見つけやすい。</span>
+            </div>
+            <div>
+              <strong>インタプリタ</strong>
+              <span>読みながら実行し、到達した行から結果が出る。</span>
+            </div>
+            <div>
+              <strong>スクリプティング</strong>
+              <span>小さな作業をまとめ、自動化に使いやすい。</span>
+            </div>
+          </div>
+          <p class="small-note">
+            補足: 実際の処理系では、コンパイルと解釈が組み合わさる場合もあります。
+            ここでは入門として、動き方の違いを大きく分けて見ています。
+          </p>
+        </div>
+
+        <div class="action-row">
+          <button class="secondary-button" type="button" data-prev="simulator">戻る</button>
+          <button class="secondary-button" type="button" id="restartQuiz">クイズをやり直す</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
