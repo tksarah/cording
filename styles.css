@@ -526,6 +526,65 @@ h3 {
   font-weight: 700;
 }
 
+.sim-guide {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 16px;
+  border: 1px solid #a8c7fa;
+  border-radius: var(--radius);
+  background: var(--soft-blue);
+}
+
+.sim-guide-heading {
+  color: var(--blue-ink);
+  font-weight: 700;
+}
+
+.sim-guide-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sim-guide-list li {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 10px;
+  align-items: start;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #d2e3fc;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.sim-guide-number {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.sim-guide-list strong {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--blue-ink);
+}
+
+.sim-guide-list p {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
 .sim-controls {
   display: flex;
   flex-wrap: wrap;
@@ -638,9 +697,16 @@ h3 {
 }
 
 .panel-label {
-  margin-bottom: 10px;
+  margin-bottom: 4px;
   color: var(--muted);
   font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.panel-hint {
+  margin-bottom: 10px;
+  color: var(--blue-ink);
+  font-size: 0.88rem;
   font-weight: 700;
 }
 
@@ -900,6 +966,7 @@ h3 {
   .intro-layout,
   .sim-stage,
   .prediction-grid,
+  .sim-guide-list,
   .concept-cards,
   .result-grid,
   .comparison-row {

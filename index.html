@@ -141,6 +141,33 @@
           </p>
         </div>
 
+        <div class="sim-guide" aria-label="この画面ですること">
+          <div class="sim-guide-heading">この画面ですること</div>
+          <ol class="sim-guide-list">
+            <li>
+              <span class="sim-guide-number">1</span>
+              <div>
+                <strong>方式を選ぶ</strong>
+                <p>コンパイラ / インタプリタのタブを切り替えます。</p>
+              </div>
+            </li>
+            <li>
+              <span class="sim-guide-number">2</span>
+              <div>
+                <strong>例を見比べる</strong>
+                <p>通常例 / エラー例を切り替えて、止まる場所の違いを見ます。</p>
+              </div>
+            </li>
+            <li>
+              <span class="sim-guide-number">3</span>
+              <div>
+                <strong>動きを確認する</strong>
+                <p>「再生」または「1ステップ」で、コード・処理・出力を順番に見ます。</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
         <div class="tab-list" role="tablist" aria-label="体験する実行方式">
           <button class="tab-button is-active" id="tab-compiler" type="button" role="tab" aria-selected="true" aria-controls="simPanel" data-mode="compiler">
             コンパイラ
@@ -168,16 +195,19 @@
           <div class="sim-stage">
             <div class="code-panel">
               <div class="panel-label">ソースコード</div>
+              <p class="panel-hint">黄色や赤でハイライトされた行を見ます。</p>
               <pre id="codeBlock"></pre>
             </div>
 
             <div class="process-panel">
               <div class="panel-label">処理の流れ</div>
+              <p class="panel-hint">今どの段階で処理しているかを見ます。</p>
               <div class="process-track" id="processTrack"></div>
             </div>
 
             <div class="output-panel">
               <div class="panel-label">出力とメモ</div>
+              <p class="panel-hint">何が表示され、どこで止まるかを見ます。</p>
               <div class="output-box" id="outputBox"></div>
               <div class="note-box" id="noteBox"></div>
             </div>
